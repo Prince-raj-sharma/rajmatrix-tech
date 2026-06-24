@@ -19,9 +19,15 @@ export async function middleware(request: NextRequest) {
   }
 
   // === ADMIN ONLY ===
-  if (pathname.startsWith('/admin')) {
+  // === ADMIN ONLY ===
+  if (
+    pathname.startsWith('/admin') &&
+    pathname !== '/admin/login'
+  ) {
     if (!user || user.role !== 'admin') {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+      return NextResponse.redirect(
+        new URL('/admin/login', request.url)
+      );
     }
   }
 
